@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- Console Appender with colored output -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File Appender for detailed logs -->
+    <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+        <file>target/karate.log</file>
+        <append>false</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Karate logging - shows request/response details -->
+    <logger name="com.intuit.karate" level="DEBUG"/>
+
+    <!-- HTTP client logging - shows all HTTP traffic -->
+    <logger name="com.intuit.karate.http" level="DEBUG"/>
+
+    <!-- Karate core logging -->
+    <logger name="com.intuit.karate.core" level="INFO"/>
+
+    <!-- Show feature file execution -->
+    <logger name="com.intuit.karate.Runner" level="INFO"/>
+
+    <!-- Apache HTTP Client logging (underlying HTTP client) -->
+    <logger name="org.apache.http" level="INFO"/>
+    <logger name="org.apache.http.wire" level="INFO"/>
+    <logger name="org.apache.http.headers" level="INFO"/>
+
+    <!-- Reduce noise from other libraries -->
+    <logger name="org.thymeleaf" level="WARN"/>
+    <logger name="net.masterthought" level="WARN"/>
+
+    <!-- Root logger -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>

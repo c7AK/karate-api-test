@@ -1,0 +1,25 @@
+{
+  "baseUrl": "https://jsonplaceholder.typicode.com",
+  "authToken": "dev-dummy-token-12345",
+  "apiKey": "dev-api-key-abc123",
+  "clientId": "dev-client-001",
+  "clientSecret": "dev-secret-xyz789",
+  "userServiceUrl": "https://jsonplaceholder.typicode.com/users",
+  "postServiceUrl": "https://jsonplaceholder.typicode.com/posts",
+  "commentServiceUrl": "https://jsonplaceholder.typicode.com/comments",
+  "requestTimeout": 30000,
+  "connectionTimeout": 10000,
+  "readTimeout": 60000,
+  "enableLogging": true,
+  "enableRetry": true,
+  "maxRetryCount": 3,
+  "defaultUserId": 1,
+  "defaultPostId": 1,
+  "testEmail": "dev-test@example.com",
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "name": "testninja_dev",
+    "user": "dev_user"
+  }
+}

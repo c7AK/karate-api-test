@@ -1,0 +1,71 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+configurations.all {
+    resolutionStrategy {
+        eachDependency { DependencyResolveDetails details ->
+            if (details.requested.group == 'org.yaml' && details.requested.name == 'snakeyaml') {
+                details.useVersion '1.33'
+                details.because 'Use stable version without android variant'
+            }
+        }
+        componentSelection {
+            all { ComponentSelection selection ->
+                if (selection.candidate.group == 'org.yaml' && selection.candidate.module == 'snakeyaml' && selection.candidate.version.contains('android')) {
+                    selection.reject('Rejecting android variant')
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    testImplementation 'com.intuit.karate:karate-junit5:1.4.1'
+    testImplementation 'net.masterthought:cucumber-reporting:5.7.6'
+    testImplementation 'com.github.javafaker:javafaker:1.0.2'
+    testImplementation 'commons-io:commons-io:2.15.1'
+    // Jackson for JSON config reading
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.15.3'
+    // Logback for logging
+    testImplementation 'ch.qos.logback:logback-classic:1.4.14'
+    // Force snakeyaml version to avoid android variant issue
+    testImplementation 'org.yaml:snakeyaml:1.33'
+}
+
+// Feature files are now in src/test/resources/FeatureFiles
+// No need to include src/test/java as resources
+
+test {
+    useJUnitPlatform()
+    systemProperty "karate.options", System.properties.getProperty("karate.options")
+    systemProperty "karate.env", System.properties.getProperty("karate.env", "dev")
+    outputs.upToDateWhen { false }
+    
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "short"
+        showStandardStreams = true  // Enable to see Karate logs in terminal
+        showExceptions = true
+        showCauses = true
+        showStackTraces = false
+    }
+    
+    // Show test summary at the end
+    afterSuite { desc, result ->
+        if (!desc.parent) {
+            println "\nTest Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
+        }
+    }
+}
+
+task karateExecute(type: JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    main = 'com.intuit.karate.cli.Main'
+}
+
+

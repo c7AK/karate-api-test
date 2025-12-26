@@ -1,0 +1,25 @@
+{
+  "baseUrl": "https://jsonplaceholder.typicode.com",
+  "authToken": "prod-dummy-token-secure-xxxxx",
+  "apiKey": "prod-api-key-ghi789",
+  "clientId": "prod-client-003",
+  "clientSecret": "prod-secret-rst123",
+  "userServiceUrl": "https://jsonplaceholder.typicode.com/users",
+  "postServiceUrl": "https://jsonplaceholder.typicode.com/posts",
+  "commentServiceUrl": "https://jsonplaceholder.typicode.com/comments",
+  "requestTimeout": 60000,
+  "connectionTimeout": 20000,
+  "readTimeout": 120000,
+  "enableLogging": false,
+  "enableRetry": true,
+  "maxRetryCount": 2,
+  "defaultUserId": 1,
+  "defaultPostId": 1,
+  "testEmail": "prod-test@example.com",
+  "database": {
+    "host": "prod-db.example.com",
+    "port": 5432,
+    "name": "testninja_prod",
+    "user": "prod_user"
+  }
+}
